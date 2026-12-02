@@ -40,7 +40,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .chip span{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid #CDD3DC;border-radius:21px;background:#fff;font-size:14px;line-height:1.35}
 .chip input:checked+span{background:#7A6638;border-color:#7A6638;color:#fff}
 .chip input:focus-visible+span{outline:2px solid #7A6638;outline-offset:2px}
-.wp{background:#F7F6F2;border-radius:12px;padding:14px;gap:10px}
+.wp{background:#E9F7EF;border:1px solid #BFE6CF;border-radius:12px;padding:16px;gap:10px}
+.wp-title{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:#0B5C34}
+.btn.wa{background:#128C4A;color:#fff;font-size:17px;font-weight:700;height:52px}
+.btn.wa:hover{background:#0B6B37}
 .combo{position:relative}
 .opts{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:4px;background:#fff;border:1px solid #CDD3DC;border-radius:10px;max-height:250px;overflow:auto;box-shadow:0 6px 18px rgba(20,24,31,.12)}
 .opts button{display:block;width:100%;min-height:44px;padding:9px 14px;border:0;border-bottom:1px solid #F0EEE8;background:#fff;text-align:left;font:400 15px Inter,sans-serif;color:#14181F;cursor:pointer}
@@ -56,32 +59,32 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <body>
 <main>
 <form id="form" class="card" novalidate>
-<div class="hero"><img src="arf_logo.png" alt="BARÜ Arf Kulübü"><div><h1>Kulübe üye ol</h1><p class="muted" style="margin-top:6px">Doldurması bir dakika sürer.</p></div></div>
+<div class="hero"><img src="arf_logo.png" alt="BARÜ Arf Kulübü"><div><h1>Arf Kulübü'ne <span style="white-space:nowrap">Üye Ol</span></h1><p class="muted" style="margin-top:6px">Doldurması Bir Dakika Sürer.</p></div></div>
 <div class="trap" aria-hidden="true"><label for="site">Bu alanı boş bırak</label><input id="site" type="text" tabindex="-1" autocomplete="off"></div>
-<div class="field"><label for="ad">Ad soyad</label><input id="ad" type="text" autocomplete="name"><div class="err" id="e-ad"></div></div>
-<div class="field"><label for="no">Öğrenci numarası</label><input id="no" type="text" inputmode="numeric"><div class="err" id="e-no"></div></div>
+<div class="field"><label for="ad">Ad Soyad</label><input id="ad" type="text" autocomplete="name"><div class="err" id="e-ad"></div></div>
+<div class="field"><label for="no">Öğrenci Numarası</label><input id="no" type="text" inputmode="numeric"><div class="err" id="e-no"></div></div>
 <div class="two">
-<div class="field"><label for="duzey">Öğrenim düzeyi</label><select id="duzey"><option value="">Seç</option></select><div class="err" id="e-duzey"></div></div>
+<div class="field"><label for="duzey">Öğrenim Düzeyi</label><select id="duzey"><option value="">Seç</option></select><div class="err" id="e-duzey"></div></div>
 <div class="field"><label for="sinif">Sınıf</label><select id="sinif"><option value="">Düzeyi seç</option></select><div class="err" id="e-sinif"></div></div>
 </div>
 <div class="field"><label for="fakulte">Fakülte</label><select id="fakulte"><option value="">Seç</option></select><div class="err" id="e-fakulte"></div></div>
 <div class="field"><label for="bolum">Bölüm</label><div class="combo"><input id="bolum" type="text" autocomplete="off" placeholder="Yazmaya başla, listeden seç" role="combobox" aria-expanded="false" aria-controls="bolum-opts"><div class="opts" id="bolum-opts" role="listbox" hidden></div></div><div class="err" id="e-bolum"></div></div>
 <div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel"><div class="err" id="e-tel"></div></div>
-<div class="field"><label for="mail">E-posta</label><input id="mail" type="email" autocomplete="email"><div class="err" id="e-mail"></div></div>
-<div class="field"><span class="lbl" id="ilgi-l">İlgi alanların <span class="opt">(birden fazla seçebilirsin)</span></span><div class="chips" id="ilgi" role="group" aria-labelledby="ilgi-l"></div><div class="err" id="e-ilgi"></div></div>
-<div class="field wp"><span class="lbl">WhatsApp grubumuz</span><p class="muted">Duyurular bu gruptan yapılır.</p><a class="btn ghost" id="wp-join" target="_blank" rel="noopener" hidden>Gruba katıl</a>
-<span class="lbl" id="wp-l">Gruba katıldın mı?</span><div class="chips" role="radiogroup" aria-labelledby="wp-l"><label class="chip"><input type="radio" name="wp" value="Evet"><span>Evet, katıldım</span></label><label class="chip"><input type="radio" name="wp" value="Hayır"><span>Hayır</span></label></div><div class="err" id="e-wp"></div></div>
+<div class="field"><label for="mail">E-Posta</label><input id="mail" type="email" autocomplete="email"><div class="err" id="e-mail"></div></div>
+<div class="field"><span class="lbl" id="ilgi-l">İlgi Alanların <span class="opt">(Birden Fazla Seçebilirsin)</span></span><div class="chips" id="ilgi" role="group" aria-labelledby="ilgi-l"></div><div class="err" id="e-ilgi"></div></div>
+<div class="field wp"><span class="wp-title"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path></svg>WhatsApp Grubumuz</span><p class="muted">Duyurular bu gruptan yapılır.</p><a class="btn wa" id="wp-join" target="_blank" rel="noopener" hidden>Gruba Katıl</a>
+<span class="lbl" id="wp-l">Gruba Katıldın Mı?</span><div class="chips" role="radiogroup" aria-labelledby="wp-l"><label class="chip"><input type="radio" name="wp" value="Evet"><span>Evet, Katıldım</span></label><label class="chip"><input type="radio" name="wp" value="Hayır"><span>Hayır</span></label></div><div class="err" id="e-wp"></div></div>
 <div><div class="check"><input id="kvkk" type="checkbox"><label for="kvkk">Bilgilerimin yalnızca kulüp üyeliği için saklanmasını kabul ediyorum.</label></div><div class="err" id="e-kvkk"></div></div>
-<button class="btn" id="send" type="submit">Üye ol</button>
+<button class="btn" id="send" type="submit">Üye Ol</button>
 <div class="err" id="e-send" role="alert"></div>
 </form>
 <div id="done" class="card done" hidden>
 <div class="tick"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></div>
-<h1>Kaydın alındı</h1>
+<h1>Kaydın Alındı</h1>
 <p class="muted" id="done-text"></p>
 <p class="muted" id="wp-hint" hidden>Henüz WhatsApp grubumuzda değilsin. Duyuruları kaçırmamak için katıl.</p>
-<a class="btn" id="wp-join2" target="_blank" rel="noopener" hidden>WhatsApp grubuna katıl</a>
-<button class="btn ghost" id="again" type="button">Yeni kayıt</button>
+<a class="btn wa" id="wp-join2" target="_blank" rel="noopener" hidden>WhatsApp Grubuna Katıl</a>
+<button class="btn ghost" id="again" type="button">Yeni Kayıt</button>
 </div>
 </main>
 <script>
@@ -99,11 +102,11 @@ const FAKULTELER = {
   'Spor Bilimleri Fakültesi': ['Antrenörlük Eğitimi', 'Beden Eğitimi ve Spor Öğretmenliği', 'Rekreasyon', 'Spor Yöneticiliği']
 };
 const ILGI_GRUP = {
-  'Matematik ve akademi': ['Soyut ve uygulamalı matematik söyleşileri', 'Cahit Arf ve matematik tarihi okumaları', 'Akademisyenlerle soru-cevap ve bölüm seminerleri', 'Matematiksel modelleme ve problem çözme oturumları', 'Nesin Matematik Köyü kampı ve yaz/kış okulları', 'Lisansüstü (Yüksek Lisans / Doktora) ve akademi rehberliği', 'ALES ve akademik sınav çalışma grupları'],
-  'Yazılım, veri ve teknik beceriler': ['Python ile bilimsel hesaplama ve algoritma', 'MATLAB ile matris işlemleri ve 3B görselleştirme', 'Veri analizi, istatistik ve veri bilimi', 'Yapay zeka ve makine öğrenmesinin matematiği', 'LaTeX ile akademik makale ve tez yazımı', 'Excel ve finansal modelleme araçları'],
-  'Kariyer, sektör ve teknik geziler': ['Aktüerya, finans matematiği ve bankacılık', 'Savunma sanayii ve Ar-Ge gezileri (TUSAŞ, ASELSAN vb.)', 'Teknopark ve yazılım şirketleri ziyaretleri', 'Mezunlarla buluşma ve kariyer günleri', 'Staj, CV ve LinkedIn profili hazırlığı', 'Yurt dışı fırsatları (Erasmus+, ESC, yurt dışı staj)', 'KPSS ve kamu kariyeri bilgilendirme'],
-  'Atölye, akıl oyunları ve yarışma': ['Kriptoloji ve şifre çözme atölyeleri', 'Strateji ve akıl oyunları (Go, satranç, mangala)', 'Matematik olimpiyatları ve ödüllü yarışmalar', 'Vaka analizi (Case Study) ve hackathonlar', 'Bilim şenlikleri ve interaktif sergi stantları'],
-  'Kulüp içi rol ve sosyal etkinlikler': ['TÜBİTAK (2209-A vb.) öğrenci araştırma projeleri', 'Etkinlik ve teknik gezi organizasyonu', 'Sosyal medya, tasarım ve içerik üretimi', 'Sponsorluk ve dış ilişkiler', 'Sosyal sorumluluk ve lise/ortaokul matematik gönüllülüğü', 'Tanışma etkinlikleri, doğa yürüyüşü ve şehir dışı kültür gezileri']
+  'Matematik ve Akademi': ['Soyut ve uygulamalı matematik söyleşileri', 'Cahit Arf ve matematik tarihi okumaları', 'Akademisyenlerle soru-cevap ve bölüm seminerleri', 'Matematiksel modelleme ve problem çözme oturumları', 'Nesin Matematik Köyü kampı ve yaz/kış okulları', 'Lisansüstü (Yüksek Lisans / Doktora) ve akademi rehberliği', 'ALES ve akademik sınav çalışma grupları'],
+  'Yazılım, Veri ve Teknik Beceriler': ['Python ile bilimsel hesaplama ve algoritma', 'MATLAB ile matris işlemleri ve 3B görselleştirme', 'Veri analizi, istatistik ve veri bilimi', 'Yapay zeka ve makine öğrenmesinin matematiği', 'LaTeX ile akademik makale ve tez yazımı', 'Excel ve finansal modelleme araçları'],
+  'Kariyer, Sektör ve Teknik Geziler': ['Aktüerya, finans matematiği ve bankacılık', 'Savunma sanayii ve Ar-Ge gezileri (TUSAŞ, ASELSAN vb.)', 'Teknopark ve yazılım şirketleri ziyaretleri', 'Mezunlarla buluşma ve kariyer günleri', 'Staj, CV ve LinkedIn profili hazırlığı', 'Yurt dışı fırsatları (Erasmus+, ESC, yurt dışı staj)', 'KPSS ve kamu kariyeri bilgilendirme'],
+  'Atölye, Akıl Oyunları ve Yarışma': ['Kriptoloji ve şifre çözme atölyeleri', 'Strateji ve akıl oyunları (Go, satranç, mangala)', 'Matematik olimpiyatları ve ödüllü yarışmalar', 'Vaka analizi (Case Study) ve hackathonlar', 'Bilim şenlikleri ve interaktif sergi stantları'],
+  'Kulüp İçi Rol ve Sosyal Etkinlikler': ['TÜBİTAK (2209-A vb.) öğrenci araştırma projeleri', 'Etkinlik ve teknik gezi organizasyonu', 'Sosyal medya, tasarım ve içerik üretimi', 'Sponsorluk ve dış ilişkiler', 'Sosyal sorumluluk ve lise/ortaokul matematik gönüllülüğü', 'Tanışma etkinlikleri, doğa yürüyüşü ve şehir dışı kültür gezileri']
 };
 const ILGI = Object.values(ILGI_GRUP).flat();
 const FAK_ADLARI = Object.keys(FAKULTELER);
@@ -218,7 +221,7 @@ $('form').addEventListener('submit', async (ev) => {
   } catch (e) {
     $('e-send').textContent = 'Kayıt gönderilemedi. İnternetini kontrol edip tekrar dene.';
   }
-  btn.disabled = false; btn.textContent = 'Üye ol';
+  btn.disabled = false; btn.textContent = 'Üye Ol';
 });
 $('again').addEventListener('click', () => { $('form').reset(); syncSinif(); $('form').hidden = false; $('done').hidden = true; window.scrollTo(0, 0); });
 </script>
